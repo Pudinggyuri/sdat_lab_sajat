@@ -1,0 +1,37 @@
+Stage: stage_two
+Started: 2026-12-03T22:37:58
+Command: C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe -m pytest -v tests
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\nemet\Desktop\STAD_projekt\sdat_lab_sajat\sdat_lab-main\stage_two
+collecting ... collected 23 items
+
+tests/test_question_loader.py::test_loads_valid_question_data PASSED     [  4%]
+tests/test_question_loader.py::test_loads_project_question_file PASSED   [  8%]
+tests/test_question_loader.py::test_missing_file_raises_clear_data_error PASSED [ 13%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-questions] PASSED [ 17%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-at least five] PASSED [ 21%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-list] PASSED [ 26%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-Question 1_0] PASSED [ 30%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-Question 1_1] PASSED [ 34%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-Question 1_2] PASSED [ 39%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-Question 1_3] PASSED [ 43%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-Question 1_4] PASSED [ 47%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-exactly A, B, C, and D0] PASSED [ 52%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-exactly A, B, C, and D1] PASSED [ 56%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-correct_answer] PASSED [ 60%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-difficulty] PASSED [ 65%]
+tests/test_question_loader.py::test_rejects_invalid_file_contents[{not json-valid UTF-8 JSON] PASSED [ 69%]
+tests/test_question_loader.py::test_rejects_invalid_file_contents[{"questions": []}-at least five] PASSED [ 73%]
+tests/test_quiz.py::test_calculate_weighted_score_uses_difficulty_and_only_awards_correct_answers PASSED [ 78%]
+tests/test_quiz.py::test_calculate_weighted_score_rounds_percentage_to_nearest_integer[results0-50] PASSED [ 82%]
+tests/test_quiz.py::test_calculate_weighted_score_rounds_percentage_to_nearest_integer[results1-25] PASSED [ 86%]
+tests/test_quiz.py::test_play_quiz_shows_choices_feedback_and_weighted_final_result PASSED [ 91%]
+tests/test_quiz.py::test_main_loads_questions_from_file_and_runs_quiz PASSED [ 95%]
+tests/test_quiz.py::test_main_reports_invalid_question_file PASSED       [100%]
+
+============================= 23 passed in 0.34s ==============================
+
+Test runner exit code: 0

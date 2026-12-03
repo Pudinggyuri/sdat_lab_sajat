@@ -1,0 +1,38 @@
+Stage: stage_two
+Started: 2026-12-03T22:37:13
+Command: C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe -m pytest -v tests
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\nemet\Desktop\STAD_projekt\sdat_lab_sajat\sdat_lab-main\stage_two
+collecting ... collected 0 items / 2 errors
+
+=================================== ERRORS ====================================
+_______________ ERROR collecting tests/test_question_loader.py ________________
+ImportError while importing test module 'C:\Users\nemet\Desktop\STAD_projekt\sdat_lab_sajat\sdat_lab-main\stage_two\tests\test_question_loader.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\nemet\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_question_loader.py:7: in <module>
+    from question_loader import QuestionDataError, load_questions
+E   ModuleNotFoundError: No module named 'question_loader'
+_____________________ ERROR collecting tests/test_quiz.py _____________________
+ImportError while importing test module 'C:\Users\nemet\Desktop\STAD_projekt\sdat_lab_sajat\sdat_lab-main\stage_two\tests\test_quiz.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+C:\Users\nemet\AppData\Local\Programs\Python\Python313\Lib\importlib\__init__.py:88: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_quiz.py:6: in <module>
+    from question_loader import QuestionDataError
+E   ModuleNotFoundError: No module named 'question_loader'
+=========================== short test summary info ===========================
+ERROR tests/test_question_loader.py
+ERROR tests/test_quiz.py
+!!!!!!!!!!!!!!!!!!! Interrupted: 2 errors during collection !!!!!!!!!!!!!!!!!!!
+============================== 2 errors in 0.52s ==============================
+
+Test runner exit code: 2

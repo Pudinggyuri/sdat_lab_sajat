@@ -9,15 +9,24 @@ from quiz import QUESTIONS, calculate_score, is_correct_answer, play_quiz
     ("answer", "correct_answer"),
     [
         ("A", "A"),
+        (" b ", "B"),
     ],
 )
 def test_correct_answer_ignores_case_and_surrounding_spaces(answer, correct_answer):
     assert is_correct_answer(answer, correct_answer)
 
 
-@pytest.mark.parametrize("answer", ["", " "])
+@pytest.mark.parametrize("answer", ["", " ", "A", "X"])
 def test_empty_or_invalid_answer_is_incorrect(answer):
     assert not is_correct_answer(answer, "B")
+
+
+def test_questions_have_at_least_five_valid_multiple_choice_options():
+    assert len(QUESTIONS) >= 5
+
+    for question in QUESTIONS:
+        assert tuple(question["options"]) == ("A", "B", "C", "D")
+        assert question["correct_answer"] in question["options"]
 
 
 def test_calculate_score_returns_correct_and_total_counts():
@@ -39,6 +48,12 @@ def test_play_quiz_shows_choices_gives_feedback_and_asks_once_per_question():
     displayed = "\n".join(output)
     assert "A) func" in displayed
     assert "B) def" in displayed
+    assert [
+        line for line in output if line.startswith("\nQuestion ")
+    ] == [
+        f"\nQuestion {number}: {question['question']}"
+        for number, question in enumerate(QUESTIONS, start=1)
+    ]
     assert "Correct!" in displayed
     assert "Not quite. The correct answer is C) dictionary." in displayed
     assert "You scored 3 out of 5." in displayed

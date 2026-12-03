@@ -14,6 +14,16 @@ problem into testable pieces and using the **red-green-refactor** cycle:
 Do not write the whole program first and add tests afterward. Keep the tests
 passing as you build the game one behavior at a time.
 
+## Test session logs
+
+Run `python run_tests.py <stage>` from the project directory for each test
+session, replacing `<stage>` with `stage_one`, `stage_two`, or `stage_three`.
+The Python runner displays the test output and saves the complete output,
+including failures and the exit code, in the project's `test_logs/` directory.
+Each run creates a separate log named with its stage and timestamp. Include
+the session log with the related code changes when committing; do not overwrite
+or delete earlier session logs.
+
 ## Stage 1: Build the basic quiz
 
 Create a terminal game that asks the player a series of questions, checks their
@@ -105,11 +115,11 @@ passing, and run them again after refactoring.
 
 ## Stage 1 testing
 
-Use Python's built-in `unittest` framework; no test dependency needs to be
-installed. From the project directory, run:
+The tests use `pytest`. From the project directory, run:
 
-```bash
-python -m unittest -v
+```powershell
+python -m pip install -r stage_one\requirements.txt
+python run_tests.py stage_one
 ```
 
 Write focused tests for correct and incorrect choices, blank and invalid
@@ -227,8 +237,17 @@ on the working directory or a student's personal question file.
 - Invalid or unreadable question data produces a clear error.
 - The game meets the multiple-choice and difficulty-weighting requirements.
 - Automated tests cover the loader, validation, game behavior, and weighted
-  score, and pass using `python -m unittest -v`.
+  score, and pass using `python run_tests.py stage_two`.
 - Tests were developed using the red-green-refactor cycle.
+
+Run the Stage 2 tests from the project directory on Windows:
+
+```powershell
+python -m pip install -r stage_two\requirements.txt
+python run_tests.py stage_two
+```
+
+Start the game with `python stage_two\run_quiz.py`.
 
 ## Stage 3: Improve the quiz engine
 

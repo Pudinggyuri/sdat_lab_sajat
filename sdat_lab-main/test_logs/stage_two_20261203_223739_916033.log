@@ -1,0 +1,221 @@
+Stage: stage_two
+Started: 2026-12-03T22:37:39
+Command: C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe -m pytest -v tests
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\nemet\Desktop\STAD_projekt\sdat_lab_sajat\sdat_lab-main\stage_two
+collecting ... collected 21 items
+
+tests/test_question_loader.py::test_loads_valid_question_data PASSED     [  4%]
+tests/test_question_loader.py::test_loads_project_question_file PASSED   [  9%]
+tests/test_question_loader.py::test_missing_file_raises_clear_data_error PASSED [ 14%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-questions] PASSED [ 19%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-at least five] PASSED [ 23%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-list] PASSED [ 28%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-question 1_0] FAILED [ 33%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-question 1_1] FAILED [ 38%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-question 1_2] FAILED [ 42%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-exactly A, B, C, and D0] PASSED [ 47%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-exactly A, B, C, and D1] PASSED [ 52%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-correct_answer] PASSED [ 57%]
+tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-difficulty] PASSED [ 61%]
+tests/test_question_loader.py::test_rejects_invalid_file_contents[{not json-valid JSON] FAILED [ 66%]
+tests/test_question_loader.py::test_rejects_invalid_file_contents[{"questions": []}-at least five] PASSED [ 71%]
+tests/test_quiz.py::test_calculate_weighted_score_uses_difficulty_and_only_awards_correct_answers PASSED [ 76%]
+tests/test_quiz.py::test_calculate_weighted_score_rounds_percentage_to_nearest_integer[results0-50] PASSED [ 80%]
+tests/test_quiz.py::test_calculate_weighted_score_rounds_percentage_to_nearest_integer[results1-33] FAILED [ 85%]
+tests/test_quiz.py::test_play_quiz_shows_choices_feedback_and_weighted_final_result PASSED [ 90%]
+tests/test_quiz.py::test_main_loads_questions_from_file_and_runs_quiz PASSED [ 95%]
+tests/test_quiz.py::test_main_reports_invalid_question_file PASSED       [100%]
+
+================================== FAILURES ===================================
+__________ test_rejects_invalid_question_data[<lambda>-question 1_0] __________
+
+tmp_path = WindowsPath('C:/Users/nemet/AppData/Local/Temp/pytest-of-nemet/pytest-0/test_rejects_invalid_question_3')
+mutate = <function <lambda> at 0x0000014181D88680>, message = 'question 1'
+
+    @pytest.mark.parametrize(
+        ("mutate", "message"),
+        [
+            (lambda data: data.pop("questions"), "questions"),
+            (lambda data: data.update(questions=[]), "at least five"),
+            (lambda data: data.update(questions="not a list"), "list"),
+            (lambda data: data["questions"][0].pop("question"), "question 1"),
+            (lambda data: data["questions"][0].update(question="  "), "question 1"),
+            (lambda data: data["questions"][0].pop("options"), "question 1"),
+            (
+                lambda data: data["questions"][0]["options"].pop("D"),
+                "exactly A, B, C, and D",
+            ),
+            (
+                lambda data: data["questions"][0]["options"].update(E="Fifth"),
+                "exactly A, B, C, and D",
+            ),
+            (
+                lambda data: data["questions"][0].update(correct_answer="E"),
+                "correct_answer",
+            ),
+            (
+                lambda data: data["questions"][0].update(difficulty="extreme"),
+                "difficulty",
+            ),
+        ],
+    )
+    def test_rejects_invalid_question_data(tmp_path, mutate, message):
+        payload = deepcopy(valid_payload())
+        mutate(payload)
+        path = tmp_path / "invalid.json"
+        write_payload(path, payload)
+    
+>       with pytest.raises(QuestionDataError, match=message):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'question 1'
+E         Actual message: 'Question 1 is missing required field(s): question.'
+
+tests\test_question_loader.py:93: AssertionError
+__________ test_rejects_invalid_question_data[<lambda>-question 1_1] __________
+
+tmp_path = WindowsPath('C:/Users/nemet/AppData/Local/Temp/pytest-of-nemet/pytest-0/test_rejects_invalid_question_4')
+mutate = <function <lambda> at 0x0000014181D88720>, message = 'question 1'
+
+    @pytest.mark.parametrize(
+        ("mutate", "message"),
+        [
+            (lambda data: data.pop("questions"), "questions"),
+            (lambda data: data.update(questions=[]), "at least five"),
+            (lambda data: data.update(questions="not a list"), "list"),
+            (lambda data: data["questions"][0].pop("question"), "question 1"),
+            (lambda data: data["questions"][0].update(question="  "), "question 1"),
+            (lambda data: data["questions"][0].pop("options"), "question 1"),
+            (
+                lambda data: data["questions"][0]["options"].pop("D"),
+                "exactly A, B, C, and D",
+            ),
+            (
+                lambda data: data["questions"][0]["options"].update(E="Fifth"),
+                "exactly A, B, C, and D",
+            ),
+            (
+                lambda data: data["questions"][0].update(correct_answer="E"),
+                "correct_answer",
+            ),
+            (
+                lambda data: data["questions"][0].update(difficulty="extreme"),
+                "difficulty",
+            ),
+        ],
+    )
+    def test_rejects_invalid_question_data(tmp_path, mutate, message):
+        payload = deepcopy(valid_payload())
+        mutate(payload)
+        path = tmp_path / "invalid.json"
+        write_payload(path, payload)
+    
+>       with pytest.raises(QuestionDataError, match=message):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'question 1'
+E         Actual message: 'Question 1 must have non-empty question text.'
+
+tests\test_question_loader.py:93: AssertionError
+__________ test_rejects_invalid_question_data[<lambda>-question 1_2] __________
+
+tmp_path = WindowsPath('C:/Users/nemet/AppData/Local/Temp/pytest-of-nemet/pytest-0/test_rejects_invalid_question_5')
+mutate = <function <lambda> at 0x0000014181D887C0>, message = 'question 1'
+
+    @pytest.mark.parametrize(
+        ("mutate", "message"),
+        [
+            (lambda data: data.pop("questions"), "questions"),
+            (lambda data: data.update(questions=[]), "at least five"),
+            (lambda data: data.update(questions="not a list"), "list"),
+            (lambda data: data["questions"][0].pop("question"), "question 1"),
+            (lambda data: data["questions"][0].update(question="  "), "question 1"),
+            (lambda data: data["questions"][0].pop("options"), "question 1"),
+            (
+                lambda data: data["questions"][0]["options"].pop("D"),
+                "exactly A, B, C, and D",
+            ),
+            (
+                lambda data: data["questions"][0]["options"].update(E="Fifth"),
+                "exactly A, B, C, and D",
+            ),
+            (
+                lambda data: data["questions"][0].update(correct_answer="E"),
+                "correct_answer",
+            ),
+            (
+                lambda data: data["questions"][0].update(difficulty="extreme"),
+                "difficulty",
+            ),
+        ],
+    )
+    def test_rejects_invalid_question_data(tmp_path, mutate, message):
+        payload = deepcopy(valid_payload())
+        mutate(payload)
+        path = tmp_path / "invalid.json"
+        write_payload(path, payload)
+    
+>       with pytest.raises(QuestionDataError, match=message):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'question 1'
+E         Actual message: 'Question 1 is missing required field(s): options.'
+
+tests\test_question_loader.py:93: AssertionError
+__________ test_rejects_invalid_file_contents[{not json-valid JSON] ___________
+
+tmp_path = WindowsPath('C:/Users/nemet/AppData/Local/Temp/pytest-of-nemet/pytest-0/test_rejects_invalid_file_cont0')
+contents = '{not json', message = 'valid JSON'
+
+    @pytest.mark.parametrize(
+        ("contents", "message"),
+        [
+            ("{not json", "valid JSON"),
+            ('{"questions": []}', "at least five"),
+        ],
+    )
+    def test_rejects_invalid_file_contents(tmp_path, contents, message):
+        path = tmp_path / "invalid.json"
+        path.write_text(contents, encoding="utf-8")
+    
+>       with pytest.raises(QuestionDataError, match=message):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AssertionError: Regex pattern did not match.
+E         Expected regex: 'valid JSON'
+E         Actual message: "Question file 'C:\\Users\\nemet\\AppData\\Local\\Temp\\pytest-of-nemet\\pytest-0\\test_rejects_invalid_file_cont0\\invalid.json' must contain valid UTF-8 JSON: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+
+tests\test_question_loader.py:108: AssertionError
+_ test_calculate_weighted_score_rounds_percentage_to_nearest_integer[results1-33] _
+
+results = [(True, 'easy'), (False, 'medium'), (False, 'easy')]
+expected_percentage = 33
+
+    @pytest.mark.parametrize(
+        ("results", "expected_percentage"),
+        [
+            ([(True, "easy"), (False, "easy")], 50),
+            ([(True, "easy"), (False, "medium"), (False, "easy")], 33),
+        ],
+    )
+    def test_calculate_weighted_score_rounds_percentage_to_nearest_integer(
+        results, expected_percentage
+    ):
+>       assert calculate_weighted_score(results).percentage == expected_percentage
+E       AssertionError: assert 25 == 33
+E        +  where 25 = QuizScore(correct_count=1, total_count=3, earned_points=1, maximum_points=4, percentage=25).percentage
+E        +    where QuizScore(correct_count=1, total_count=3, earned_points=1, maximum_points=4, percentage=25) = calculate_weighted_score([(True, 'easy'), (False, 'medium'), (False, 'easy')])
+
+tests\test_quiz.py:58: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-question 1_0]
+FAILED tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-question 1_1]
+FAILED tests/test_question_loader.py::test_rejects_invalid_question_data[<lambda>-question 1_2]
+FAILED tests/test_question_loader.py::test_rejects_invalid_file_contents[{not json-valid JSON]
+FAILED tests/test_quiz.py::test_calculate_weighted_score_rounds_percentage_to_nearest_integer[results1-33]
+======================== 5 failed, 16 passed in 0.86s =========================
+
+Test runner exit code: 1

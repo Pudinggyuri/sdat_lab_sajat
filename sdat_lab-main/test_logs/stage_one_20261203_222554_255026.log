@@ -1,0 +1,7 @@
+Stage: stage_one
+Started: 2026-12-03T22:25:54
+Command: C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe -m pytest -v tests
+
+C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe: No module named pytest
+
+Test runner exit code: 1

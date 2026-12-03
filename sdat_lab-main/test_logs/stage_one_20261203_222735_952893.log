@@ -1,0 +1,24 @@
+Stage: stage_one
+Started: 2026-12-03T22:27:35
+Command: C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe -m pytest -v tests
+
+============================= test session starts =============================
+platform win32 -- Python 3.13.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\nemet\AppData\Local\Programs\Python\Python313\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\nemet\Desktop\STAD_projekt\sdat_lab_sajat\sdat_lab-main\stage_one
+collecting ... collected 10 items
+
+tests/test_quiz.py::test_correct_answer_ignores_case_and_surrounding_spaces[A-A] PASSED [ 10%]
+tests/test_quiz.py::test_correct_answer_ignores_case_and_surrounding_spaces[ b -B] PASSED [ 20%]
+tests/test_quiz.py::test_empty_or_invalid_answer_is_incorrect[] PASSED   [ 30%]
+tests/test_quiz.py::test_empty_or_invalid_answer_is_incorrect[ ] PASSED  [ 40%]
+tests/test_quiz.py::test_empty_or_invalid_answer_is_incorrect[A] PASSED  [ 50%]
+tests/test_quiz.py::test_empty_or_invalid_answer_is_incorrect[X] PASSED  [ 60%]
+tests/test_quiz.py::test_questions_have_at_least_five_valid_multiple_choice_options PASSED [ 70%]
+tests/test_quiz.py::test_calculate_score_returns_correct_and_total_counts PASSED [ 80%]
+tests/test_quiz.py::test_calculate_score_handles_no_questions PASSED     [ 90%]
+tests/test_quiz.py::test_play_quiz_shows_choices_gives_feedback_and_asks_once_per_question PASSED [100%]
+
+============================= 10 passed in 1.12s ==============================
+
+Test runner exit code: 0
